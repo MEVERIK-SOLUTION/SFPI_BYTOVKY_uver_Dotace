@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFPI – Rekonstrukce bytových domů</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="header">
+  <h1>SFPI – Rekonstrukce bytových domů</h1>
+  <p>Investiční využití programu pro úsporné bytové domy</p>
+</header>
+
+<section id="program-overview" class="section">
+<h2>Přehled programu</h2>
+<p>Program SFPI <strong>„Úsporné bytové domy“</strong> kombinuje výhodný úvěr (1–3&nbsp;% p.a.) a státní dotaci na energetické úpravy starších bytových domů.</p>
+<ul>
+<li>Minimální snížení energetické spotřeby o&nbsp;20&nbsp;% (podmínka pro poskytnutí podpory).</li>
+<li>Možnost financovat až 90&nbsp;% způsobilých nákladů, maximální úvěr 50&nbsp;mil.&nbsp;Kč; zbytek představuje vlastní kapitál.</li>
+<li>Splatnost úvěru až 20&nbsp;let, fixní úrok a možnost předčasného splacení bez sankcí.</li>
+<li>Dotace ve výši 10–30&nbsp;% z nákladů se vyplácí po dosažení deklarovaných energetických úspor.</li>
+<li>Příjem žádostí startuje 1.&nbsp;7.&nbsp;2026; je potřeba energetický audit, projektová dokumentace a rozpočet.</li>
+</ul>
+</section>
+
+<section id="steps" class="section">
+<h2>Jak postupovat</h2>
+<ol>
+<li><strong>Posouzení budovy:</strong> objednejte energetický audit a průkaz energetické náročnosti; zhodnoťte stav domu a potřebná opatření.</li>
+<li><strong>Příprava projektu:</strong> zpracujte projektovou dokumentaci, získejte stavební povolení/ohlášení a sestavte podrobný rozpočet.</li>
+<li><strong>Podání žádosti:</strong> od 1.&nbsp;7.&nbsp;2026 podávejte žádost přes klientský portál SFPI včetně všech příloh.</li>
+<li><strong>Realizace rekonstrukce:</strong> čerpejte úvěr podle harmonogramu prací; po dokončení doložte úspory energie, SFPI vyplatí dotaci.</li>
+<li><strong>Udržitelnost projektu:</strong> po dobu pěti let dodržujte dosažené energetické parametry a zachovejte charakter nájemního bydlení.</li>
+</ol>
+</section>
+
+<section id="example" class="section">
+<h2>Investiční příklad – činžovní dům v&nbsp;Písku</h2>
+<p>Inzerát na Písecké Tyršově ulici (ID&nbsp;1028002636) uvádí cenu <strong>15&nbsp;mil.&nbsp;Kč</strong> za činžovní dům ve třídě energetické náročnosti G. Rekonstrukce umožní 25 malometrážních bytů. Modelová kalkulace:</p>
+<table>
+<thead>
+<tr><th>Položka</th><th>Hodnota</th></tr>
+</thead>
+<tbody>
+<tr><td>Kupní cena</td><td>15 mil.&nbsp;Kč (mimo rozsah programu, financováno investorem/bankou)</td></tr>
+<tr><td>Rekonstrukční náklady</td><td>10 mil.&nbsp;Kč</td></tr>
+<tr><td>Úvěr SFPI</td><td>9 mil.&nbsp;Kč (úrok 1–3&nbsp;% p.a., splatnost 20&nbsp;let)</td></tr>
+<tr><td>Dotace</td><td>2 mil.&nbsp;Kč (20&nbsp;% nákladů, vyplaceno po dosažení úspor)</td></tr>
+<tr><td>Vlastní kapitál</td><td>1 mil.&nbsp;Kč</td></tr>
+</tbody>
+</table>
+<p>Reálné hodnoty se mohou lišit dle rozsahu prací a vyjednaných podmínek.</p>
+</section>
+
+<section id="calculator" class="section">
+<h2>Kalkulačka ROI</h2>
+<p>Zadejte základní parametry a odhadněte roční úspory a návratnost investice. Vstupní údaje uvádějte v&nbsp;tisících Kč.</p>
+<div class="calculator-form">
+<label>Náklady na rekonstrukci (tis. Kč)<input type="number" id="costInput" value="10000"></label>
+<label>Dotace (%) <input type="number" id="grantRateInput" value="20"></label>
+<label>Úrok programu [% p.a.]<input type="number" id="programRateInput" value="2"></label>
+<label>Úrok komerční [% p.a.]<input type="number" id="marketRateInput" value="6"></label>
+<label>Roční náklady na energii (tis. Kč)<input type="number" id="energyCostInput" value="500"></label>
+<label>Úspora energie (%)<input type="number" id="energySavingInput" value="30"></label>
+<button id="calculateBtn">Spočítat</button>
+</div>
+<div id="calcResults" class="calc-results hidden">
+<p><strong>Výsledky:</strong></p>
+<p id="res-grant"></p>
+<p id="res-loan"></p>
+<p id="res-energy"></p>
+<p id="res-roi"></p>
+</div>
+<canvas id="roiChart" width="400" height="200"></canvas>
+</section>
+
+<section id="comparative-chart" class="section">
+<h2>Srovnání programů SFPI</h2>
+<p>Orientační úrokové sazby (průměr 2&nbsp;%) připomínají atraktivitu programů ve srovnání s tržními úvěry.</p>
+<canvas id="programChart" width="400" height="200"></canvas>
+<ul class="chart-legend">
+<li><span class="legend-color color-sfpi"></span> Úsporné bytové domy</li>
+<li><span class="legend-color color-barrier"></span> Bytové domy bez bariér</li>
+<li><span class="legend-color color-rental"></span> Dostupné nájemní bydlení / Nájemní</li>
+</ul>
+</section>
+
+<footer class="footer">
+<p>Zdroj dat: Státní fond podpory investic (SFPI), stav k 2.&nbsp;2.&nbsp;2026. Podmínky programů se mohou měnit – aktuální informace naleznete na <a href="https://sfpi.cz" target="_blank">sfpi.cz</a>.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
